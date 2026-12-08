@@ -64,8 +64,11 @@ const config = {
   themeConfig:
     /** @type {import('@docusaurus/preset-classic').ThemeConfig} */
     ({
+      image: 'img/social-card.png',
       metadata: [
         {name: 'description', content: 'libterm: a cross-platform, native, modern terminal UI library with a termbox2-compatible API on POSIX and native Windows (Win32 Console API).'},
+        {name: 'theme-color', content: '#06090e'},
+        {name: 'twitter:card', content: 'summary_large_image'},
       ],
       colorMode: {defaultMode: 'dark', disableSwitch: true, respectPrefersColorScheme: false},
       announcementBar: {
@@ -76,6 +79,12 @@ const config = {
       docs: {sidebar: {hideable: false, autoCollapseCategories: false}},
       navbar: {
         title: 'libterm',
+        logo: {
+          alt: 'libterm mark',
+          src: 'img/logo.svg',
+          width: 24,
+          height: 24,
+        },
         hideOnScroll: false,
         items: [
           {type: 'docSidebar', sidebarId: 'docsSidebar', position: 'left', label: 'Docs'},
