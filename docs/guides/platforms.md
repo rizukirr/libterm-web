@@ -33,6 +33,10 @@ libterm reads the console directly. There is no protocol to negotiate and no esc
 
 Ctrl+letter is reconstructed from the console virtual key, so Ctrl+I gives `ch == 'i'` with `LT_MOD_CTRL`, distinct from Tab, when the console reports the letter key. The classic console does. ConPTY and Windows Terminal collapse Ctrl+I to Tab and Ctrl+J to Enter at the virtual-key level, before libterm sees them, and there the letter cannot be recovered. That is the same limitation a legacy POSIX terminal has. `LT_INPUT_COMPAT` keeps termbox2's control-byte form everywhere.
 
+Ctrl+digit and Ctrl+Shift+digit give the digit in `ch` with the held modifiers, so Ctrl+1 is `ch == '1'` with `LT_MOD_CTRL`. The digit comes from the key, not the layout. Numpad digits and AltGr+digit are reported as before, and `LT_INPUT_COMPAT` keeps the control byte for the few combinations that have one, such as Ctrl+6.
+
+Ctrl+C is a key, as in POSIX raw mode. It stays one when a child process that shares the console switches processed input back on: `lt_init` registers a console control handler that turns the flag off again and queues the key, and `lt_shutdown` removes it. Ctrl+Break never arrives as a key. Windows handles it and ends the process unless your program registers its own handler.
+
 ## Terminals that speak the kitty protocol
 
 kitty, foot, ghostty and recent xterm negotiate the protocol. On those, Shift+letter carries `LT_MOD_SHIFT`, a bare modifier arrives as its own key code, and `action` distinguishes press, repeat and release. Other terminals, and anything behind an ssh session that does not forward the negotiation, fall back to legacy decoding without a code change. The `kbd` example shows which model is in effect.

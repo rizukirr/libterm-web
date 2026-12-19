@@ -59,7 +59,7 @@ libterm defaults to the modern model. On POSIX, `lt_init` negotiates the [kitty 
 | `LT_INPUT_COMPAT` | termbox2 semantics: control bytes in `key`, Shift+letter as an uppercase `ch` with no modifier, kitty not negotiated. For drop-in code, see [Porting from termbox2](porting-from-termbox2) |
 | `LT_INPUT_MOUSE` | mouse reporting, SGR 1006 on POSIX and console mouse input on Windows. Combine with either model |
 | `LT_INPUT_RELEASE` | deliver key-release events. Off by default so that code switching on `key` or `ch` does not handle each keystroke twice |
-| `LT_INPUT_ESC`, `LT_INPUT_ALT` | meaningful only inside `LT_INPUT_COMPAT`. `ESC`, the compat default, reports a lone Escape and an Alt-combination as two events. `ALT` folds an Alt-combination into one event with `LT_MOD_ALT`. In the modern model Alt is always a modifier bit |
+| `LT_INPUT_ESC`, `LT_INPUT_ALT` | meaningful only inside `LT_INPUT_COMPAT`. `ESC`, the compat default, reports a lone Escape and an Alt-combination as two events. `ALT` folds an Alt-combination into one event with `LT_MOD_ALT`, including Alt with a non-ASCII character such as Alt-ä. In the modern model Alt is always a modifier bit |
 
 The ceiling is the wire. On a legacy POSIX terminal, Shift+letter, bare modifiers and key releases are never sent, and libterm cannot recover what the terminal left out.
 

@@ -80,7 +80,7 @@ For each tutorial you put a file in `examples/`, tell the build about it, and ru
 You can reuse the same `playground.c` for every tutorial. Replace what is inside and build again. You only add it to `CMakeLists.txt` once.
 
 :::note My terminal looks frozen
-libterm switches to a full-screen mode while the program runs. That is normal. Every program here quits on `q` or `Esc`, and your normal terminal comes back. If you ever get stuck, press `Ctrl+C`.
+libterm switches to a full-screen mode while the program runs. That is normal. Every program here quits on `q` or `Esc`, and your normal terminal comes back. `Ctrl+C` does not stop a libterm program. It arrives as a key like any other, so if you get stuck, close the terminal window.
 :::
 
 Start with [Tutorial 1: Your first screen](./first-screen.md).

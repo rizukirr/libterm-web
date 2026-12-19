@@ -57,7 +57,7 @@ None.
 
 #### Returns
 
-A static `"MAJOR.MINOR.PATCH"` string, for example `"0.1.3"`.
+A static `"MAJOR.MINOR.PATCH"` string, for example `"0.1.4"`.
 
 #### Example
 

@@ -23,6 +23,8 @@ int lt_set_cell(int x, int y, lt_uchar ch, lt_attr fg, lt_attr bg);
 
 Sets the back-buffer cell at `(x, y)` and marks its row dirty. The change appears on the next `lt_present`. For a multi-codepoint grapheme cluster use `lt_set_cell_ex`.
 
+A wide character, one where `lt_wcwidth(ch)` is 2, takes two cells: `(x, y)` holds the character and `(x + 1, y)` becomes its tail with the same colours. Writing over either half blanks the other half with a space. In the last column there is no room for a tail and only the one cell is written. The value `0xFFFFFFFF` marks a tail internally, so passing it as `ch` stores U+FFFD.
+
 #### Parameters
 
 | Name | Type | Meaning |
@@ -61,6 +63,8 @@ int lt_get_cell(int x, int y, struct lt_cell *out);
 
 Copies the back-buffer cell at `(x, y)` into `*out`. This is the buffer your own calls write to, not the frame currently on screen.
 
+The tail cell of a wide character reads back with `ch == 0xFFFFFFFF`.
+
 #### Parameters
 
 | Name | Type | Meaning |
@@ -96,7 +100,7 @@ if (lt_get_cell(x, y, &c) == LT_OK && c.ch == ' ' && c.bg == LT_DEFAULT)
 int lt_set_cell_ex(int x, int y, const lt_uchar *chs, size_t nch, lt_attr fg, lt_attr bg);
 ```
 
-Writes a grapheme cluster into one cell: a base codepoint followed by combining or joined codepoints, such as `e` with U+0301 or a ZWJ emoji sequence. The cluster advances the width of its base codepoint. With `nch == 1` the call equals `lt_set_cell`.
+Writes a grapheme cluster into one cell: a base codepoint followed by combining or joined codepoints, such as `e` with U+0301 or a ZWJ emoji sequence. The cluster advances the width of its base codepoint, and a wide base takes a tail cell as in `lt_set_cell`. With `nch == 1` the call equals `lt_set_cell`.
 
 #### Parameters
 

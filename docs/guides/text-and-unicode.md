@@ -16,7 +16,7 @@ lt_printf(2, 2, LT_WHITE, LT_DEFAULT, "score: %d", score);
 
 `lt_print(x, y, fg, bg, str)` writes a UTF-8 string into the back buffer from `(x, y)`, every cell in `fg` and `bg`. The rules:
 
-- Column advance follows `lt_wcwidth`. A wide East Asian or emoji codepoint advances two columns and occupies its starting cell. A zero-width combining mark is skipped. A non-printable codepoint shows U+FFFD and advances one.
+- Column advance follows `lt_wcwidth`. A wide East Asian or emoji codepoint advances two columns and takes two cells, see [lt_set_cell](../api/cells#lt_set_cell). A zero-width combining mark is skipped. A non-printable codepoint shows U+FFFD and advances one.
 - A `\n` moves to column `x` of the next row, so a multi-line string stays aligned under its first character.
 - Malformed UTF-8 becomes U+FFFD.
 - Cells past the edge of the buffer are clipped silently. Only a starting `(x, y)` that is out of bounds returns `LT_ERR_OUT_OF_BOUNDS`.

@@ -30,9 +30,9 @@ The default build produces a static and a shared library plus the examples, benc
 Every [release](https://github.com/rizukirr/libterm/releases) ships install trees for Linux (x86_64, aarch64, riscv64), Windows (x86_64, MinGW) and macOS (arm64, x86_64), with a `SHA256SUMS` file. The x86_64 and Linux arm builds select their SIMD backend at runtime, so one binary runs on every CPU of its architecture.
 
 ```sh
-tar -xzf libterm-v0.1.3-linux-x86_64.tar.gz
+tar -xzf libterm-v0.1.4-linux-x86_64.tar.gz
 sha256sum -c SHA256SUMS --ignore-missing
-cmake -B build -DCMAKE_PREFIX_PATH=$PWD/libterm-v0.1.3-linux-x86_64
+cmake -B build -DCMAKE_PREFIX_PATH=$PWD/libterm-v0.1.4-linux-x86_64
 ```
 
 The macOS binaries are unsigned. Run `xattr -d com.apple.quarantine` on the extracted files or build from source.
@@ -45,7 +45,7 @@ Fetch libterm and link the exported target:
 include(FetchContent)
 FetchContent_Declare(libterm
     GIT_REPOSITORY https://github.com/rizukirr/libterm
-    GIT_TAG        v0.1.3)
+    GIT_TAG        v0.1.4)
 FetchContent_MakeAvailable(libterm)
 
 target_link_libraries(myapp PRIVATE Libterm::libterm)

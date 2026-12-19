@@ -14,7 +14,7 @@ int lt_printf_ex(int x, int y, lt_attr fg, lt_attr bg, size_t *out_w, const char
 
 All four write a UTF-8 string into the back buffer from `(x, y)`. The rules they share:
 
-- Column advance follows `lt_wcwidth`. A wide East Asian or emoji codepoint advances two columns and occupies its starting cell. A zero-width combining mark is skipped. A non-printable codepoint shows U+FFFD and advances one.
+- Column advance follows `lt_wcwidth`. A wide East Asian or emoji codepoint advances two columns and takes two cells, see [lt_set_cell](cells#lt_set_cell). A zero-width combining mark is skipped. A non-printable codepoint shows U+FFFD and advances one.
 - A `\n` moves to column `x` of the next row.
 - Malformed UTF-8 becomes U+FFFD.
 - Cells outside the buffer are clipped silently. Only a starting `(x, y)` out of bounds is an error.
