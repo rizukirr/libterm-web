@@ -25,7 +25,7 @@ Selects how input is reported. Without any flag libterm uses the modern model: t
 
 | Name | Type | Meaning |
 |---|---|---|
-| `mode` | `int` | an OR of `LT_INPUT_*` flags, or `LT_INPUT_CURRENT` to query. `LT_INPUT_COMPAT` restores termbox2 semantics, `LT_INPUT_MOUSE` enables mouse reporting, `LT_INPUT_RELEASE` delivers key releases, `LT_INPUT_ESC` and `LT_INPUT_ALT` tune Alt handling inside compat mode |
+| `mode` | `int` | an OR of `LT_INPUT_*` flags, or `LT_INPUT_CURRENT` to query. `LT_INPUT_COMPAT` restores termbox2 semantics, `LT_INPUT_MOUSE` enables mouse reporting with drags as `LT_MOD_MOTION`, `LT_INPUT_RELEASE` delivers key releases, `LT_INPUT_ESC` and `LT_INPUT_ALT` tune Alt handling inside compat mode |
 
 #### Returns
 

@@ -14,7 +14,7 @@ Combine with OR and pass to `lt_set_input_mode`.
 | `LT_INPUT_CURRENT` | 0 | query the current mode without changing it |
 | `LT_INPUT_ESC` | 1 | inside compat mode, report a lone Escape and an Alt-combination as two events. The compat default |
 | `LT_INPUT_ALT` | 2 | inside compat mode, fold an Alt-combination into one event with `LT_MOD_ALT` |
-| `LT_INPUT_MOUSE` | 4 | enable mouse reporting. SGR 1006 on POSIX, console mouse input on Windows |
+| `LT_INPUT_MOUSE` | 4 | enable mouse reporting, with drags as `LT_MOD_MOTION`. xterm mode 1002 with SGR 1006 on POSIX, console mouse input on Windows |
 | `LT_INPUT_COMPAT` | 8 | termbox2 semantics: control bytes in `key`, Shift+letter as an uppercase `ch` with no modifier, no kitty negotiation |
 | `LT_INPUT_RELEASE` | 16 | deliver key-release events, `action == LT_KEY_RELEASE`. Off by default so code that switches on `key` or `ch` sees each keystroke once |
 

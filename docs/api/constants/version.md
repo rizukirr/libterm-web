@@ -8,7 +8,7 @@ description: The compile-time version macros and lt_version.
 ```c
 #define LT_VERSION_MAJOR 0
 #define LT_VERSION_MINOR 1
-#define LT_VERSION_PATCH 4
+#define LT_VERSION_PATCH 5
 ```
 
 The compile-time version of the header you are building against. `lt_version()` returns the version of the library you link, as a `"MAJOR.MINOR.PATCH"` string.

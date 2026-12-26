@@ -72,8 +72,8 @@ const config = {
       ],
       colorMode: {defaultMode: 'dark', disableSwitch: true, respectPrefersColorScheme: false},
       announcementBar: {
-        id: 'v0-1-4',
-        content: 'v0.1.4 is out: wide characters keep their columns, and Ctrl+C and Ctrl+digit arrive as keys on Windows. <a href="https://github.com/rizukirr/libterm/releases/tag/v0.1.4">Release notes</a>',
+        id: 'v0-1-5',
+        content: 'v0.1.5 is out: mouse drags are reported on POSIX, arrow keys no longer move twice on kitty terminals, and MSVC builds work. <a href="https://github.com/rizukirr/libterm/releases/tag/v0.1.5">Release notes</a>',
         isCloseable: true,
       },
       docs: {sidebar: {hideable: false, autoCollapseCategories: false}},

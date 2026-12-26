@@ -35,6 +35,8 @@ Ctrl+letter is reconstructed from the console virtual key, so Ctrl+I gives `ch =
 
 Ctrl+digit and Ctrl+Shift+digit give the digit in `ch` with the held modifiers, so Ctrl+1 is `ch == '1'` with `LT_MOD_CTRL`. The digit comes from the key, not the layout. Numpad digits and AltGr+digit are reported as before, and `LT_INPUT_COMPAT` keeps the control byte for the few combinations that have one, such as Ctrl+6.
 
+Ctrl plus a key whose base character is not ASCII gives that character in `ch` with the held modifiers. On a German layout Ctrl+Ä is `ch == 0xE4` with `LT_MOD_CTRL`, and Ctrl+Ü is `ch == 0xFC`, not Escape. The character comes from the active layout, without Shift. AltGr chords and `LT_INPUT_COMPAT` are not affected.
+
 Ctrl+C is a key, as in POSIX raw mode. It stays one when a child process that shares the console switches processed input back on: `lt_init` registers a console control handler that turns the flag off again and queues the key, and `lt_shutdown` removes it. Ctrl+Break never arrives as a key. Windows handles it and ends the process unless your program registers its own handler.
 
 ## Terminals that speak the kitty protocol
@@ -47,4 +49,4 @@ tmux answers OSC 10 and 11 itself, so `lt_query_color` describes tmux's colours 
 
 ## Building for Windows
 
-The Windows backend is validated with MinGW, cross-compiled from POSIX and tested natively in CI. See [Build options](../getting-started/build-options#windows). MSVC is not validated yet.
+CI builds and tests the Windows backend natively with MinGW and MSVC, and cross-compiles it with MinGW from Linux. See [Build options](../getting-started/build-options#windows).

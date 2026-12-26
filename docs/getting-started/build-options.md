@@ -40,7 +40,7 @@ Pin a single backend with `scalar`, `avx2`, `avx512`, `neon`, `sve` or `rvv`. Th
 
 ## Windows
 
-The Windows backend is validated with MinGW. To cross-compile from a POSIX host:
+The Windows backend builds with MinGW and MSVC. To cross-compile from a POSIX host:
 
 ```sh
 cmake -B build-mingw -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/mingw-w64.cmake \
@@ -48,4 +48,14 @@ cmake -B build-mingw -DCMAKE_TOOLCHAIN_FILE=cmake/toolchains/mingw-w64.cmake \
 cmake --build build-mingw
 ```
 
-CI also runs the test suite natively on a Windows runner.
+With MSVC, build natively from a Visual Studio developer prompt:
+
+```sh
+cmake -B build
+cmake --build build --config Release
+ctest --test-dir build -C Release
+```
+
+The MSVC static library is `term_static.lib`, because `term.lib` is the import library of the DLL. The CMake targets have the same names with every compiler.
+
+CI runs the test suite natively on Windows with both compilers.
